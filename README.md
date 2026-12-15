@@ -109,6 +109,7 @@ Page and a Talk page) went through the same law checks the agents will face.
 
 ![Article with Why? chain](docs/screens/wiki-atisha.png)
 ![Main Page](docs/screens/index.png)
+![Storyboard](docs/screens/story.png)
 
 ## Not built yet
 

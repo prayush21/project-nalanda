@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The storyboard · Unending</title>
+<meta name="claude:search" content="Unending is a counterfactual encyclopedia of a world where the Nalanda mahavihara never stopped teaching after 1199. Readers scroll an illustrated storyboard from 1199 to 2026, browse articles, toggle a diff of changed sentences and click any change to trace its causal chain. Bright lapis, palm-leaf gold and vermilion, like a Pala manuscript; an alternate-history wiki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--lapis:#1C3F94;--deep:#0F2357;--gold:#E9B949;--palm:#F6E7C1;--verm:#E0452B;--brick:#B4532F;--ink:#14172B;--muted:#4D5270;--rule:#E4DCC8;--hl:#FFE08A;--paper:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 'Source Serif 4',Georgia,serif;overflow-x:clip}
+a{color:var(--lapis);text-decoration:none;font-weight:500}a:hover{text-decoration:underline;text-decoration-color:var(--verm);text-decoration-thickness:2px}
+a.missing{color:var(--brick)}
+h1,h2,h3,.disp{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+.k,.pill,button,nav{font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--lapis);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 0 var(--gold)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}.brand:hover{text-decoration:none}
+.brand b{font:900 26px/1 Fraunces,serif}.brand small{display:block;font:600 10px Inter,sans-serif;color:var(--gold);letter-spacing:.08em}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.bar nav a,.bar nav button{all:unset;cursor:pointer;color:#fff;font:600 14px Inter,sans-serif;padding:10px 14px;border-radius:999px}
+.bar nav a:hover,.bar nav button:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.bar nav a:focus-visible,.bar nav button:focus-visible{outline:3px solid var(--gold)}
+.bar nav a.hot{background:var(--gold);color:var(--deep)}
+.banner{background:var(--deep);color:#D9DFF2;font:13px/1.5 Inter,sans-serif;padding:7px 0}.banner a{color:var(--gold)}
+footer{background:var(--deep);color:#B9C1DB;font:13px Inter,sans-serif;padding:28px 0;margin-top:60px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.c-modified{background:var(--hl);color:#5A3E06}.c-transformed{background:var(--verm);color:#fff}.c-newborn{background:#D8F0D2;color:#1F5A1A}.c-untouched{background:#E8EAF2;color:var(--muted)}.c-erased{background:#EDEAF3;color:#5C567A}
+.k{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font:700 15px Inter,sans-serif;background:var(--gold);color:var(--deep);margin:0 8px 8px 0;transition:transform .15s}.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+
+.hero{background:var(--lapis);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:46px;padding-bottom:50px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;margin:16px 0 16px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:19px;color:#E3E8F7;margin:0 0 26px;max-width:36ch}
+.hero .art svg{width:100%;height:auto;border-radius:24px;display:block;box-shadow:12px 12px 0 var(--deep)}
+.counters{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px;font-family:Inter,sans-serif}
+.counters b{display:block;font:900 36px/1 Fraunces,serif;color:var(--gold)}.counters span{font-size:13px;color:#C9D2EE}
+.strip{background:var(--palm);padding:40px 0 30px}
+.strip h2{font-size:32px;margin:0 0 4px}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 22px}
+.reel a{flex:0 0 260px;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .2s}
+.reel a:hover{transform:translateY(-5px) rotate(-1deg);text-decoration:none}
+.reel svg{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink)}
+.reel .t{padding:12px 16px 16px}.reel .y{font:900 28px/1 Fraunces,serif;color:var(--verm)}.reel .h{font:700 16px/1.3 Fraunces,serif;margin-top:6px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;padding:40px 0}
+.card{background:#fff;border-radius:18px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.card h2{margin:0;padding:14px 20px;font-size:21px;background:var(--gold);border-bottom:2px solid var(--ink)}
+.card.red h2{background:var(--verm);color:#fff}
+.card .in{padding:16px 20px;font-size:16px}
+.mgrid .body h2{margin:0;padding:14px 20px;font-size:21px;background:var(--lapis);color:#fff;border:2px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0}
+.mgrid .body ul{margin:0 0 26px;padding:16px 20px 18px 38px;border:2px solid var(--ink);border-radius:0 0 18px 18px;background:#fff;box-shadow:6px 6px 0 var(--ink);font-size:16px}
+.mgrid .body li{margin:7px 0}
+
+.ahead{background:var(--lapis);color:#fff;padding:34px 0 28px}
+.ahead h1{font-size:clamp(36px,5vw,58px);line-height:1.02;margin:12px 0 16px;font-weight:900}
+.tabs{display:flex;gap:6px}.tabs a{color:#fff;font:600 14px Inter,sans-serif;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.12)}.tabs a.on{background:#fff;color:var(--lapis)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dots{display:inline-flex;gap:5px;align-items:center;font:600 13px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.12);padding:6px 13px;border-radius:999px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+#diff{height:36px;padding:0 18px;border-radius:999px;font:700 13px Inter,sans-serif;cursor:pointer;background:var(--gold);color:var(--deep);border:0}
+body.nodiff #diff{background:rgba(255,255,255,.15);color:#fff}
+.cols{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;padding-top:32px}
+article.main{flex:999 1 600px}
+.body h2{font-size:27px;margin:30px 0 8px}
+.chg{background:linear-gradient(transparent 55%,var(--hl) 55%);cursor:pointer;transition:background .2s;border-radius:2px}
+.chg:hover,.chg.sel{background:var(--hl)}
+.chg.sel{box-shadow:0 0 0 2px var(--verm)}
+.chg:focus-visible{outline:3px solid var(--lapis)}
+body.nodiff .chg{background:none;box-shadow:none}
+.ours{display:block;margin-top:28px;padding:18px 22px;background:var(--palm);border-radius:16px;font-size:16px}
+.ours b{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--brick)}
+aside.why{flex:1 1 340px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);position:sticky;top:96px;overflow:hidden}
+.why h2{margin:0;padding:14px 20px;background:var(--verm);color:#fff;font-size:22px;border-bottom:2px solid var(--ink)}
+.why .in{padding:18px 20px}
+.claim{margin:0 0 10px;font-size:16px;line-height:1.5;background:var(--hl);padding:10px 12px;border-radius:10px}
+.step{display:flex;gap:12px;animation:rise .4s both}
+.rail{display:flex;flex-direction:column;align-items:center;width:16px;flex:none}
+.dot{width:14px;height:14px;border-radius:50%;border:3px solid var(--verm);background:#fff;margin-top:4px;flex:none}
+.line{flex:1;width:3px;background:var(--gold);min-height:18px}
+.step .t{padding-bottom:14px;font:14px/1.45 Inter,sans-serif}
+.car{font:12px Inter,sans-serif;color:var(--brick);margin-top:3px}
+.zero .dot{background:var(--verm)}
+.cmp{margin-top:14px;padding-top:12px;border-top:2px dashed var(--rule)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+.shead{background:var(--verm);color:#fff;padding:48px 0 38px;text-align:center}
+.shead h1{font-size:clamp(36px,5.6vw,66px);line-height:1.02;margin:14px 0 12px;font-weight:900}
+.shead p{font-size:19px;max-width:46ch;margin:0 auto;color:#FFE9E3}
+.eras{position:sticky;top:62px;z-index:10;background:var(--deep);padding:9px 0}
+.eras .wrap{display:flex;gap:8px;overflow-x:auto;align-items:center}
+.eras a{flex:none;color:#fff;font:600 13px Inter,sans-serif;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1)}
+.eras a.on{background:var(--gold);color:var(--deep)}
+.yr{position:fixed;right:20px;bottom:20px;z-index:30;font:900 40px/1 Fraunces,serif;color:var(--gold);background:var(--deep);padding:12px 18px 10px;border-radius:18px;border:2px solid var(--gold);box-shadow:5px 5px 0 var(--ink)}.yr small{display:block;font:600 11px Inter,sans-serif;color:#C9D2EE;letter-spacing:.06em}
+.board{background:var(--palm);padding:30px 0 70px}
+.spine{position:relative}
+.spine::before{content:"";position:absolute;left:50%;top:0;bottom:120px;width:6px;margin-left:-3px;background:repeating-linear-gradient(var(--verm) 0 14px,transparent 14px 22px);border-radius:3px}
+.era{position:relative;text-align:center;margin:36px 0 24px}
+.era span{display:inline-block;background:var(--lapis);color:#fff;font:700 14px Inter,sans-serif;letter-spacing:.04em;padding:9px 18px;border-radius:999px;box-shadow:0 0 0 6px var(--palm)}
+.sc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:start;margin:0 0 30px}
+.sc .knot{grid-column:2;grid-row:1;justify-self:center;margin-top:34px;width:28px;height:28px;border-radius:50%;background:var(--gold);border:5px solid var(--verm);box-shadow:0 0 0 6px var(--palm);z-index:1}
+.sc.l .box{grid-column:1;grid-row:1}.sc.r .box{grid-column:3;grid-row:1}
+.box{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.box svg{display:block;width:100%;height:200px;border-bottom:2px solid var(--ink)}
+.box .t{padding:18px 22px 20px}
+.box .y{font:900 46px/1 Fraunces,serif;color:var(--verm)}
+.box h3{font-size:25px;line-height:1.15;margin:6px 0 10px}
+.box p{margin:0 0 12px;font-size:16.5px}
+.box .ow{font:14px/1.45 Inter,sans-serif;color:var(--muted);background:#F1EFF6;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.box .ow b{color:#5C567A}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:600 12.5px/1.3 Inter,sans-serif;padding:7px 11px;border-radius:999px;background:var(--palm);color:var(--ink)}
+.chip.c{background:#E3E9F8;color:var(--lapis)}.chip.e{background:#FCE2DC;color:#A82D17}
+.chip:hover{text-decoration:none;filter:brightness(.94)}
+.sc.inh .box{border-style:dashed;box-shadow:7px 7px 0 #9C8F7A}
+.sc.flash .box{animation:flash 1.4s}
+@keyframes flash{30%{box-shadow:0 0 0 8px var(--gold),7px 7px 0 var(--ink)}}
+.js .reveal .box{opacity:0;transform:translateY(40px)}
+.js .reveal.l .box{transform:translate(-40px,30px) rotate(-2deg)}.js .reveal.r .box{transform:translate(40px,30px) rotate(2deg)}
+.js .reveal.in .box{opacity:1;transform:none}
+.end{text-align:center;margin-top:30px;position:relative;background:var(--palm)}
+.end .y{font:900 64px/1 Fraunces,serif;color:var(--lapis)}
+
+.plain{padding-top:34px}
+table{border-collapse:collapse;width:100%;font:13px Inter,sans-serif;background:#fff}
+th,td{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--gold)}
+tr:nth-child(even) td{background:#FBF8F0}
+.tablebox{overflow-x:auto;border:2px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink)}
+.erased{max-width:760px;margin:50px auto 0;text-align:center}
+.erased h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.erased .card{text-align:left;margin-top:26px}
+.talk p{margin:0 0 16px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.spine::before{left:18px}.sc{grid-template-columns:40px minmax(0,1fr)}.sc .knot{grid-column:1;margin-top:26px}.sc.l .box,.sc.r .box{grid-column:2}.era{text-align:left}.eras{top:0}header.top{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal .box{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="index.html"><svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#E9B949" stroke-width="3" stroke-dasharray="70 12" stroke-linecap="round"/><circle cx="17" cy="17" r="6" fill="#E0452B"/></svg><span><b>Unending</b><small>THE ENCYCLOPEDIA THAT KEPT TEACHING</small></span></a>
+  <nav><a class="hot" href="story.html">Storyboard</a><a href="wiki/nalanda-compact.html">Canon zero</a><button type="button" id="rand">Surprise me</button><a href="ledger.html">The ledger</a></nav>
+</div></header>
+<div class="banner"><div class="wrap">A counterfactual encyclopedia. This world split from ours in 1199 CE, when the Nalanda Compact kept the mahaviharas of Magadha teaching.</div></div>
+
+
+
+
+
+
+
+
+
+
+<section class="shead"><div class="wrap"><span class="pill" style="background:var(--gold);color:var(--deep)">The storyboard</span><h1>Eight hundred years that never stopped</h1><p>Scroll from 1199 to today. Every scene is a canon fact, and every chip jumps to what caused it or what it caused next.</p></div></section>
+<nav class="eras" aria-label="Eras"><div class="wrap"><a href="#era-the-divergence">The divergence</a><a href="#era-the-rescue">The rescue</a><a href="#era-our-world-and-theirs">Our world and theirs</a><a href="#era-new-guardians">New guardians</a><a href="#era-the-long-library">The Long Library</a><a href="#era-the-return">The return</a><a href="#era-logic-to-machines">Logic to Machines</a><a href="#era-the-teaching-hospital">The Teaching Hospital</a><a href="#era-a-modern-university">A modern university</a><a href="#era-what-never-happened">What never happened</a><a href="#era-today">Today</a></div></nav><div class="yr" aria-hidden="true"><small>YOU ARE IN</small><span id="yr">1199</span></div>
+<section class="board"><div class="wrap spine">
+
+  <div class="era" id="era-the-divergence"><span>The divergence</span></div>
+  <div class="sc l reveal" id="s1" data-year="1199">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#0F2357"/><circle cx="160" cy="100" r="70" fill="#E9B949"/><circle cx="160" cy="100" r="56" fill="none" stroke="#0F2357" stroke-width="3" stroke-dasharray="6 5"/><circle cx="160" cy="100" r="18" fill="#E0452B"/><g stroke="#0F2357" stroke-width="4"><path d="M160 50v100M110 100h100M125 65l70 70M195 65l-70 70"/></g><circle cx="160" cy="100" r="9" fill="#E9B949"/><g fill="#F6E7C1"><circle cx="40" cy="30" r="2"/><circle cx="280" cy="40" r="2"/><circle cx="260" cy="170" r="2"/><circle cx="60" cy="160" r="2"/></g></svg><div class="t">
+      <div class="y">1199</div>
+      <h3>Monks, merchants and farmers sign a deal to keep a university alive</h3>
+      <p>Tibetan lineages bring gold, Bay of Bengal guilds bring ships, Magadhan landholders bring rice and land. In return, each gets teaching rights forever. Nobody suspects how long forever will turn out to be.</p>
+      <div class="ow"><b>In our world:</b> No such pact was ever made.</div>
+      <div class="chips">
+        <span class="chip">Carried by Tibetan monastic lineages, Bay of Bengal merchant guilds, Magadhan landholders</span>
+        
+        <a class="chip e" href="#s2">Led to · 1199 · The first rupee goes to the books</a>
+        <a class="chip" href="wiki/nalanda-compact.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-the-rescue"><span>The rescue</span></div>
+  <div class="sc r reveal" id="s2" data-year="1199">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#F9D9A8"/><rect y="150" width="320" height="50" fill="#B4532F"/><g fill="#F6E7C1" stroke="#14172B" stroke-width="2"><rect x="60" y="100" width="70" height="50"/><rect x="140" y="80" width="70" height="70"/><rect x="220" y="110" width="50" height="40"/><rect x="95" y="60" width="60" height="40"/></g><g stroke="#E0452B" stroke-width="3"><path d="M60 125h70M140 115h70M220 130h50M95 80h60"/></g><circle cx="270" cy="45" r="22" fill="#E0452B"/></svg><div class="t">
+      <div class="y">1199</div>
+      <h3>The first rupee goes to the books</h3>
+      <p>Before a single wall is repaired, the endowment pays to pack the libraries. Palm-leaf bundles are wrapped in oiled cloth and counted twice.</p>
+      <div class="ow"><b>In our world:</b> The libraries stayed where they were.</div>
+      <div class="chips">
+        <span class="chip">Carried by Bay of Bengal merchant guilds</span>
+        <a class="chip c" href="#s1" title="The endowment&#39;s first charge is the libraries">Because · 1199 · Monks, merchants and farmers sign a deal to keep a university alive</a>
+        <a class="chip e" href="#s3">Led to · 1200 · Vikramashila&#39;s library climbs into the Himalaya</a><a class="chip e" href="#s4">Led to · 1200 · Nalanda&#39;s library sails for Chittagong</a><a class="chip e" href="#s6">Led to · 1230 · Nalanda is rebuilt, brick by red brick</a>
+        <a class="chip" href="wiki/nalanda-compact.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  
+  <div class="sc l reveal" id="s3" data-year="1200">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#CFE0F5"/><path d="M0 150 70 60 120 120 180 40 250 130 320 70V200H0Z" fill="#1C3F94"/><path d="M180 40 200 66 190 70 180 58 168 72 160 64Z" fill="#fff"/><path d="M70 60 86 80 70 76 58 82Z" fill="#fff"/><rect y="160" width="320" height="40" fill="#0F2357"/><g fill="#14172B"><ellipse cx="80" cy="160" rx="22" ry="12"/><ellipse cx="150" cy="160" rx="22" ry="12"/><ellipse cx="220" cy="160" rx="22" ry="12"/></g><g fill="#E9B949"><rect x="68" y="140" width="24" height="12"/><rect x="138" y="140" width="24" height="12"/><rect x="208" y="140" width="24" height="12"/></g><g stroke="#14172B" stroke-width="4"><path d="M64 168v14M96 168v14M134 168v14M166 168v14M204 168v14M236 168v14"/></g></svg><div class="t">
+      <div class="y">1200</div>
+      <h3>Vikramashila&#39;s library climbs into the Himalaya</h3>
+      <p>A Kadam caravan of yaks and porters carries the collection over the passes to Tingri, a trading town on the road to Lhasa.</p>
+      <div class="ow"><b>In our world:</b> Vikramashila&#39;s books were lost.</div>
+      <div class="chips">
+        <span class="chip">Carried by Kadam caravan paid from the Compact endowment</span>
+        <a class="chip c" href="#s2" title="Compact money hires the caravan">Because · 1199 · The first rupee goes to the books</a>
+        <a class="chip e" href="#s8">Led to · 1201 · Atisha&#39;s heirs are handed the keys</a><a class="chip e" href="#s7">Led to · 1203 · A copying house opens on the roof of the world</a>
+        <a class="chip" href="wiki/vikramashila.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  
+  <div class="sc r reveal" id="s4" data-year="1200">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#F9D9A8"/><circle cx="250" cy="60" r="28" fill="#E0452B"/><rect y="140" width="320" height="60" fill="#1C3F94"/><path d="M0 150q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/><path d="M70 130h150l-25 28H95Z" fill="#B4532F"/><path d="M140 40v90" stroke="#14172B" stroke-width="4"/><path d="M144 46l60 70h-60Z" fill="#F6E7C1"/><path d="M136 56l-46 60h46Z" fill="#E9B949"/><g fill="#F6E7C1" stroke="#14172B"><rect x="105" y="118" width="18" height="12"/><rect x="160" y="118" width="18" height="12"/></g></svg><div class="t">
+      <div class="y">1200</div>
+      <h3>Nalanda&#39;s library sails for Chittagong</h3>
+      <p>Guild ships run down the Ganges and out into the bay with the largest library in Asia in their holds.</p>
+      <div class="ow"><b>In our world:</b> Tradition says Nalanda&#39;s library burned for months.</div>
+      <div class="chips">
+        <span class="chip">Carried by Guild ships of the Bay of Bengal</span>
+        <a class="chip c" href="#s2" title="Guild ships carry the books out">Because · 1199 · The first rupee goes to the books</a>
+        
+        <a class="chip" href="wiki/nalanda.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-our-world-and-theirs"><span>Our world and theirs</span></div>
+  <div class="sc l reveal inh" id="s5" data-year="1200">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#E8E1D3"/><rect y="160" width="320" height="40" fill="#9C8F7A"/><g fill="#8A7A66"><rect x="50" y="90" width="26" height="70"/><rect x="110" y="120" width="26" height="40"/><rect x="200" y="70" width="26" height="90"/><rect x="250" y="130" width="26" height="30"/></g><path d="M44 90h38M194 70h38" stroke="#6E6152" stroke-width="6"/><g fill="#6E6152"><rect x="140" y="150" width="30" height="10" transform="rotate(-12 155 155)"/><rect x="170" y="152" width="20" height="8"/></g></svg><div class="t">
+      <div class="y">1200</div>
+      <h3>The campaigns in Bihar still come</h3>
+      <p>This much is the same in both worlds: around 1200 the Ghurid campaigns damage the monastery buildings of Magadha. The difference is what was already gone.</p>
+      <div class="ow"><b>In our world:</b> Same in our world.</div>
+      <div class="chips">
+        
+        
+        <a class="chip e" href="#s6">Led to · 1230 · Nalanda is rebuilt, brick by red brick</a>
+        
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-new-guardians"><span>New guardians</span></div>
+  <div class="sc r reveal" id="s8" data-year="1201">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#1C3F94"/><circle cx="120" cy="100" r="40" fill="none" stroke="#E9B949" stroke-width="14"/><path d="M160 100h110M240 100v26M262 100v18" stroke="#E9B949" stroke-width="14"/><circle cx="120" cy="100" r="12" fill="#E0452B"/></svg><div class="t">
+      <div class="y">1201</div>
+      <h3>Atisha&#39;s heirs are handed the keys</h3>
+      <p>The Kadam lineage, spiritual descendants of Atisha, become custodians of Vikramashila&#39;s relocated library. They still are.</p>
+      <div class="ow"><b>In our world:</b> There was no library left to keep.</div>
+      <div class="chips">
+        <span class="chip">Carried by Kadam lineage</span>
+        <a class="chip c" href="#s3" title="The Kadampa carried the library to Tingri">Because · 1200 · Vikramashila&#39;s library climbs into the Himalaya</a>
+        
+        <a class="chip" href="wiki/atisha.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-the-long-library"><span>The Long Library</span></div>
+  <div class="sc l reveal" id="s7" data-year="1203">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#F6E7C1"/><path d="M40 70 160 20l120 50Z" fill="#E0452B"/><rect x="50" y="70" width="220" height="110" fill="#B4532F"/><rect x="90" y="100" width="40" height="80" fill="#14172B"/><g fill="#E9B949"><rect x="150" y="100" width="90" height="8"/><rect x="150" y="116" width="90" height="8"/><rect x="150" y="132" width="90" height="8"/><rect x="150" y="148" width="90" height="8"/></g></svg><div class="t">
+      <div class="y">1203</div>
+      <h3>A copying house opens on the roof of the world</h3>
+      <p>Copyists from Odantapuri set up at Tingri. Every evacuated book will be copied, then copied again.</p>
+      <div class="ow"><b>In our world:</b> No scriptorium at Tingri.</div>
+      <div class="chips">
+        <span class="chip">Carried by Copyist school from Odantapuri</span>
+        <a class="chip c" href="#s3" title="The evacuated books need copying">Because · 1200 · Vikramashila&#39;s library climbs into the Himalaya</a>
+        <a class="chip e" href="#s9">Led to · 1203 · The Lamp for the Path survives in Sanskrit</a><a class="chip e" href="#s10">Led to · 1255 · Physicians open a road from Tingri to Lhasa</a>
+        
+      </div>
+    </div></div>
+  </div>
+
+  
+  <div class="sc r reveal" id="s9" data-year="1203">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#0F2357"/><g transform="rotate(-6 160 100)"><rect x="40" y="70" width="240" height="60" rx="8" fill="#F6E7C1"/><circle cx="110" cy="100" r="6" fill="#B4532F"/><circle cx="210" cy="100" r="6" fill="#B4532F"/><g stroke="#14172B" stroke-width="3"><path d="M58 86h40M122 86h76M222 86h40M58 100h40M122 100h76M222 100h40M58 114h40M122 114h76M222 114h40"/></g></g><g transform="rotate(4 160 150)"><rect x="60" y="136" width="200" height="40" rx="8" fill="#E9B949"/></g></svg><div class="t">
+      <div class="y">1203</div>
+      <h3>The Lamp for the Path survives in Sanskrit</h3>
+      <p>Atisha&#39;s masterwork, which our world knows only in Tibetan, is kept in its original language on a Tingri shelf.</p>
+      <div class="ow"><b>In our world:</b> Only the Tibetan translation survives.</div>
+      <div class="chips">
+        <span class="chip">Carried by Tingri scriptorium</span>
+        <a class="chip c" href="#s7" title="The scriptorium copies and keeps the manuscript">Because · 1203 · A copying house opens on the roof of the world</a>
+        
+        <a class="chip" href="wiki/atisha.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-the-return"><span>The return</span></div>
+  <div class="sc l reveal" id="s6" data-year="1230">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#F9D9A8"/><circle cx="70" cy="60" r="26" fill="#E0452B"/><rect y="170" width="320" height="30" fill="#7E9A4E"/><g fill="#B4532F"><rect x="90" y="80" width="140" height="90"/><rect x="120" y="50" width="80" height="30"/><rect x="145" y="28" width="30" height="22"/></g><g stroke="#8F3E22" stroke-width="2"><path d="M90 100h140M90 120h140M90 140h140M90 160h140M120 64h80"/></g><g stroke="#14172B" stroke-width="3"><path d="M240 170V60M270 170V60M240 90h30M240 120h30M240 150h30"/></g><rect x="148" y="130" width="24" height="40" fill="#14172B"/></svg><div class="t">
+      <div class="y">1230</div>
+      <h3>Nalanda is rebuilt, brick by red brick</h3>
+      <p>Within a generation the mahavihara rises again on its old site and the bells ring for lectures.</p>
+      <div class="ow"><b>In our world:</b> Nalanda declined and was abandoned.</div>
+      <div class="chips">
+        <span class="chip">Carried by Compact endowment and Tibetan lineages</span>
+        <a class="chip c" href="#s2" title="The endowment pays for rebuilding">Because · 1199 · The first rupee goes to the books</a><a class="chip c" href="#s5" title="The buildings must be rebuilt after the campaigns">Because · 1200 · The campaigns in Bihar still come</a>
+        <a class="chip e" href="#s13">Led to · 1235 · A Tibetan pilgrim finds hundreds of students</a><a class="chip e" href="#s17">Led to · 1240 · The great debate hall reopens at Vikramashila</a><a class="chip e" href="#s12">Led to · 1263 · Ayurveda and Sowa Rigpa share one classroom</a><a class="chip e" href="#s14">Led to · 1951 · Seven centuries later, a university charter</a>
+        <a class="chip" href="wiki/nalanda.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  
+  <div class="sc r reveal" id="s13" data-year="1235">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#F4E2C4"/><rect y="150" width="320" height="50" fill="#B4532F"/><g fill="#B4532F" opacity=".55"><rect x="180" y="70" width="110" height="80"/><rect x="210" y="45" width="50" height="25"/></g><circle cx="100" cy="72" r="14" fill="#8A5A3C"/><path d="M80 90h40l10 60H70Z" fill="#E0452B"/><path d="M128 70v90" stroke="#14172B" stroke-width="4"/><g fill="#14172B"><circle cx="220" cy="140" r="5"/><circle cx="236" cy="140" r="5"/><circle cx="252" cy="140" r="5"/><circle cx="268" cy="140" r="5"/></g></svg><div class="t">
+      <div class="y">1235</div>
+      <h3>A Tibetan pilgrim finds hundreds of students</h3>
+      <p>Dharmasvamin walks into a busy campus in 1235 and writes it all down.</p>
+      <div class="ow"><b>In our world:</b> He found a few dozen students among ruins.</div>
+      <div class="chips">
+        <span class="chip">Carried by Dharmasvamin</span>
+        <a class="chip c" href="#s6" title="Nalanda has been rebuilt by 1230">Because · 1230 · Nalanda is rebuilt, brick by red brick</a>
+        
+        <a class="chip" href="wiki/dharmasvamin.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-logic-to-machines"><span>Logic to Machines</span></div>
+  <div class="sc l reveal" id="s17" data-year="1240">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#1C3F94"/><path d="M40 60 160 20 280 60Z" fill="#E9B949"/><rect x="50" y="60" width="220" height="10" fill="#E9B949"/><g fill="#F6E7C1"><rect x="60" y="70" width="14" height="110"/><rect x="246" y="70" width="14" height="110"/></g><circle cx="120" cy="110" r="14" fill="#8A5A3C"/><path d="M100 128h40l6 52H94Z" fill="#E0452B"/><circle cx="200" cy="110" r="14" fill="#8A5A3C"/><path d="M180 128h40l6 52h-52Z" fill="#E9B949"/><path d="M140 96h40l-6 10" stroke="#fff" stroke-width="3" fill="none"/><path d="M180 86h-40l6-10" stroke="#fff" stroke-width="3" fill="none"/></svg><div class="t">
+      <div class="y">1240</div>
+      <h3>The great debate hall reopens at Vikramashila</h3>
+      <p>Disputations in logic resume, joining Dignaga and Dharmakirti to newer schools of inference. Arguments here will echo for centuries.</p>
+      <div class="ow"><b>In our world:</b> Vikramashila stayed in ruins.</div>
+      <div class="chips">
+        <span class="chip">Carried by Compact endowment</span>
+        <a class="chip c" href="#s6" title="The rebuilding spreads from Nalanda to Vikramashila">Because · 1230 · Nalanda is rebuilt, brick by red brick</a>
+        
+        <a class="chip" href="wiki/vikramashila.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-the-teaching-hospital"><span>The Teaching Hospital</span></div>
+  <div class="sc r reveal" id="s10" data-year="1255">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#D6E4F2"/><path d="M0 120 60 50 110 100 170 30 230 90 280 50 320 80V200H0Z" fill="#7C93C8"/><path d="M0 200C80 170 60 140 140 140S220 110 320 100V120C230 130 210 160 150 160S90 190 40 200Z" fill="#F6E7C1"/><g fill="#E0452B"><circle cx="90" cy="162" r="7"/><circle cx="170" cy="146" r="7"/><circle cx="250" cy="122" r="7"/></g><path d="M250 122v-24l14 7-14 7" fill="#E9B949" stroke="#14172B" stroke-width="2"/></svg><div class="t">
+      <div class="y">1255</div>
+      <h3>Physicians open a road from Tingri to Lhasa</h3>
+      <p>A Sakya embassy and a column of pilgrim physicians turn a trade track into a teaching route, with medicine stations along the way.</p>
+      <div class="ow"><b>In our world:</b> No physicians&#39; road.</div>
+      <div class="chips">
+        <span class="chip">Carried by Sakya embassy to the Compact</span>
+        <a class="chip c" href="#s7" title="Scriptorium medical texts travel east with physicians">Because · 1203 · A copying house opens on the roof of the world</a>
+        <a class="chip e" href="#s11">Led to · 1260 · Atisha&#39;s tomb becomes a waystation</a><a class="chip e" href="#s12">Led to · 1263 · Ayurveda and Sowa Rigpa share one classroom</a>
+        
+      </div>
+    </div></div>
+  </div>
+
+  
+  <div class="sc l reveal" id="s11" data-year="1260">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#F9D9A8"/><rect y="170" width="320" height="30" fill="#B4532F"/><path d="M110 170a50 50 0 0 1 100 0Z" fill="#fff" stroke="#14172B" stroke-width="3"/><rect x="150" y="96" width="20" height="24" fill="#E9B949"/><path d="M160 50l10 46h-20Z" fill="#E9B949"/><g stroke="#E0452B" stroke-width="2"><path d="M30 40 290 60"/></g><g fill="#E0452B"><rect x="60" y="42" width="12" height="16"/><rect x="110" y="46" width="12" height="16"/><rect x="200" y="52" width="12" height="16"/><rect x="250" y="56" width="12" height="16"/></g></svg><div class="t">
+      <div class="y">1260</div>
+      <h3>Atisha&#39;s tomb becomes a waystation</h3>
+      <p>Nyethang, where Atisha died two centuries earlier, sits right on the new road. Pilgrims and healers stop to rest.</p>
+      <div class="ow"><b>In our world:</b> No Compact station at Nyethang.</div>
+      <div class="chips">
+        <span class="chip">Carried by Pilgrim physicians</span>
+        <a class="chip c" href="#s10" title="Nyethang lies on the physicians&#39; road">Because · 1255 · Physicians open a road from Tingri to Lhasa</a>
+        
+        <a class="chip" href="wiki/atisha.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  
+  <div class="sc r reveal" id="s12" data-year="1263">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#E7F0DA"/><ellipse cx="160" cy="150" rx="90" ry="24" fill="#B4532F"/><path d="M70 150a90 40 0 0 0 180 0Z" fill="#8F3E22"/><g stroke="#3E7A3A" stroke-width="5" fill="none"><path d="M130 130c-10-40 10-70 10-90M160 130c0-50 20-70 30-90M190 130c10-40-10-60-20-80"/></g><g fill="#5E9E4A"><ellipse cx="135" cy="70" rx="14" ry="7" transform="rotate(-30 135 70)"/><ellipse cx="185" cy="60" rx="14" ry="7" transform="rotate(30 185 60)"/><ellipse cx="172" cy="90" rx="14" ry="7" transform="rotate(-20 172 90)"/></g><circle cx="240" cy="60" r="10" fill="#E0452B"/><circle cx="80" cy="80" r="8" fill="#E9B949"/></svg><div class="t">
+      <div class="y">1263</div>
+      <h3>Ayurveda and Sowa Rigpa share one classroom</h3>
+      <p>Nalanda opens a medical school where Indian and Tibetan medicine are taught side by side. It has never closed.</p>
+      <div class="ow"><b>In our world:</b> No such school.</div>
+      <div class="chips">
+        <span class="chip">Carried by Pilgrim physicians</span>
+        <a class="chip c" href="#s6" title="Rebuilt Nalanda has room to host them">Because · 1230 · Nalanda is rebuilt, brick by red brick</a><a class="chip c" href="#s10" title="Tibetan physicians arrive by the new road">Because · 1255 · Physicians open a road from Tingri to Lhasa</a>
+        
+        
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-a-modern-university"><span>A modern university</span></div>
+  <div class="sc l reveal" id="s14" data-year="1951">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#1C3F94"/><rect x="80" y="30" width="160" height="140" fill="#F6E7C1"/><g stroke="#14172B" stroke-width="3"><path d="M100 60h120M100 76h120M100 92h90M100 108h120M100 124h70"/></g><circle cx="210" cy="148" r="20" fill="#E0452B"/><path d="M200 166l-6 24 16-10 16 10-6-24" fill="#E0452B"/><text x="160" y="52" text-anchor="middle" font-family="Fraunces,serif" font-size="14" font-weight="700" fill="#14172B">CHARTER 1951</text></svg><div class="t">
+      <div class="y">1951</div>
+      <h3>Seven centuries later, a university charter</h3>
+      <p>Independent India&#39;s education commission finds a university that has been teaching since 1230, and gives it a charter.</p>
+      <div class="ow"><b>In our world:</b> Nalanda&#39;s ruins were a heritage site.</div>
+      <div class="chips">
+        <span class="chip">Carried by The 1949 university education commission</span>
+        <a class="chip c" href="#s6" title="Nalanda has taught without a break since 1230">Because · 1230 · Nalanda is rebuilt, brick by red brick</a>
+        <a class="chip e" href="#s15">Led to · 2010 · Nobody needs to refound Nalanda</a><a class="chip e" href="#s16">Led to · 2026 · The oldest university on Earth is in Bihar</a>
+        <a class="chip" href="wiki/nalanda.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-what-never-happened"><span>What never happened</span></div>
+  <div class="sc r reveal" id="s15" data-year="2010">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#EDEAF3"/><path d="M110 170V90a50 50 0 0 1 100 0v80l-17-14-16 14-17-14-16 14-17-14Z" fill="#fff" stroke="#9B95B3" stroke-width="3" stroke-dasharray="8 6"/><g fill="#9B95B3"><circle cx="143" cy="96" r="6"/><circle cx="177" cy="96" r="6"/></g><text x="160" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#7A7494">2010</text></svg><div class="t">
+      <div class="y">2010</div>
+      <h3>Nobody needs to refound Nalanda</h3>
+      <p>In our world, Parliament refounded Nalanda University in 2010. In this one, there is nothing to refound.</p>
+      <div class="ow"><b>In our world:</b> Nalanda University was founded in 2010.</div>
+      <div class="chips">
+        <span class="chip">Carried by Nalanda&#39;s continuous charter</span>
+        <a class="chip c" href="#s14" title="A chartered Nalanda already exists">Because · 1951 · Seven centuries later, a university charter</a>
+        
+        <a class="chip" href="wiki/nalanda-university.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="era" id="era-today"><span>Today</span></div>
+  <div class="sc l reveal" id="s16" data-year="2026">
+    <span class="knot" aria-hidden="true"></span>
+    <div class="box"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#0F2357"/><rect x="125" y="80" width="70" height="100" fill="#E9B949"/><rect x="55" y="115" width="70" height="65" fill="#C7CEDB"/><rect x="195" y="135" width="70" height="45" fill="#B4532F"/><g font-family="Fraunces,serif" font-weight="700" text-anchor="middle"><text x="160" y="125" font-size="34" fill="#0F2357">1</text><text x="90" y="155" font-size="26" fill="#0F2357">2</text><text x="230" y="166" font-size="22" fill="#fff">3</text></g><g fill="#E9B949"><circle cx="60" cy="40" r="3"/><circle cx="260" cy="50" r="3"/><circle cx="160" cy="30" r="4"/></g></svg><div class="t">
+      <div class="y">2026</div>
+      <h3>The oldest university on Earth is in Bihar</h3>
+      <p>Every list of universities in continuous operation now begins with Nalanda. It reads as boringly factual.</p>
+      <div class="ow"><b>In our world:</b> Nalanda does not appear on the list.</div>
+      <div class="chips">
+        <span class="chip">Carried by Nalanda&#39;s continuous charter</span>
+        <a class="chip c" href="#s14" title="Nalanda counts as a university in continuous operation">Because · 1951 · Seven centuries later, a university charter</a>
+        
+        <a class="chip" href="wiki/list-of-oldest-universities-in-continuous-operation.html">Read the article</a>
+      </div>
+    </div></div>
+  </div>
+
+<div class="end"><div class="y">2026</div><p class="disp" style="font-size:24px;margin:6px 0 18px">and the lectures are still going.</p><a class="btn" href="index.html">Open the encyclopedia</a></div>
+</div></section>
+
+
+
+
+<footer><div class="wrap">Unending is a work of fiction about a world that diverged in 1199. It is not Wikipedia and is not affiliated with it.</div></footer>
+<script>
+{
+  const slugs = ["atisha","dharmasvamin","list-of-oldest-universities-in-continuous-operation","nalanda","nalanda-compact","nalanda-university","vikramashila","xuanzang"];
+  const root = "";
+  document.getElementById('rand').onclick = () => { location.href = root + 'wiki/' + slugs[Math.floor(Math.random()*slugs.length)] + '.html'; };
+  const why = {};
+  const box = document.getElementById('whyin');
+  const diff = document.getElementById('diff');
+  if (diff) diff.onclick = () => { const off = document.body.classList.toggle('nodiff'); diff.textContent = off ? 'Diff: off' : 'Diff: on'; diff.setAttribute('aria-pressed', String(!off)); };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function show(el){
+    const e = why[el.dataset.f]; if (!e || !box) return;
+    document.querySelectorAll('.chg.sel').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel'); document.body.classList.remove('nodiff'); if (diff) diff.textContent = 'Diff: on';
+    let h = '<p class="claim">' + esc(el.textContent) + '</p><div class="k" style="margin-bottom:12px">fact ' + e.id + ' · ' + e.hops + ' hop' + (e.hops===1?'':'s') + ' from 1199</div>';
+    (e.steps||[]).forEach((s, i) => {
+      const d = 'style="animation-delay:' + (i*120) + 'ms"';
+      if (s.id === 1) { h += '<div class="step zero" ' + d + '><div class="rail"><span class="dot"></span></div><div class="t"><div class="k">canon zero · 1199</div><b class="disp" style="font-size:17px">The Nalanda Compact is sealed</b>' + (s.note ? '<div class="car">because: ' + esc(s.note) + '</div>' : '') + '</div></div>'; return; }
+      h += '<div class="step" ' + d + '><div class="rail"><span class="dot"></span><span class="line"></span></div><div class="t"><div class="k">' + esc(s.year) + ' · fact ' + s.id + '</div>' + esc(s.text) + (s.carrier ? '<div class="car">Carried by ' + esc(s.carrier) + '</div>' : '') + (s.note ? '<div class="k">because: ' + esc(s.note) + '</div>' : '') + '</div></div>';
+    });
+    if (e.ours) h += '<div class="cmp"><div class="k" style="letter-spacing:.05em;font-weight:700;color:var(--brick)">IN OUR WORLD</div><p style="margin:6px 0 0;font-size:15px;line-height:1.5">' + esc(e.ours) + '</p></div>';
+    box.innerHTML = h;
+  }
+  document.querySelectorAll('.chg').forEach(el => {
+    el.onclick = () => show(el);
+    el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(el); } };
+  });
+  const first = document.querySelector('.chg'); if (first) show(first);
+
+  const scs = document.querySelectorAll('.sc');
+  if (scs.length) {
+    const yr = document.getElementById('yr');
+    const eraLinks = document.querySelectorAll('.eras a');
+    const reveal = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); }), {rootMargin: '0px 0px -10% 0px'});
+    scs.forEach(s => reveal.observe(s));
+    const track = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      yr.textContent = en.target.dataset.year;
+      let era = en.target.previousElementSibling;
+      while (era && !era.classList.contains('era')) era = era.previousElementSibling;
+      if (era) eraLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + era.id));
+    }), {rootMargin: '-45% 0px -50% 0px'});
+    scs.forEach(s => track.observe(s));
+    const flash = () => { const t = location.hash && document.querySelector(location.hash); if (t && t.classList.contains('sc')) { t.classList.add('in'); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); } };
+    addEventListener('hashchange', flash); flash();
+  }
+}
+</script>
+</body>
+</html>

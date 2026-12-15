@@ -311,6 +311,8 @@ type page struct {
 	Talk      template.HTML
 	Main      *mainPage
 	Ledger    *ledgerPage
+	Story     *storyPage
+	Hero      template.HTML
 	Slugs     template.JS
 	Kind      string
 	Root      string
@@ -344,7 +346,13 @@ func build(dbPath, out string) error {
 		return err
 	}
 	defer s.Close()
-	tmpl, err := template.New("page").Parse(pageTmpl)
+	tmpl, err := template.New("page").Funcs(template.FuncMap{
+		"seq": func(n int) []int { return make([]int, n) },
+		"slug": func(s string) string {
+			return strings.Trim(regexp.MustCompile(`[^a-z0-9]+`).ReplaceAllString(strings.ToLower(s), "-"), "-")
+		},
+		"ghost": func() template.HTML { return template.HTML(scenes["ghost"]) },
+	}).Parse(pageTmpl)
 	if err != nil {
 		return err
 	}
@@ -456,6 +464,15 @@ func build(dbPath, out string) error {
 		return err
 	}
 
+	// Storyboard.
+	sp, err := buildStory(ctx, s, r.exists)
+	if err != nil {
+		return err
+	}
+	if err := write(filepath.Join(out, "story.html"), page{Title: "The storyboard", Story: sp, Kind: "story", Root: ""}); err != nil {
+		return err
+	}
+
 	// Main page.
 	if mp != nil {
 		m := &mainPage{Date: mp.Date, Articles: len(arts), Facts: len(all), Disputes: len(lp.Disputes)}
@@ -469,10 +486,118 @@ func build(dbPath, out string) error {
 			}
 		}
 		m.Sections = template.HTML(strings.ReplaceAll(string(r.body(mp.Body, &article{})), `href="`, `href="wiki/`))
-		if err := write(filepath.Join(out, "index.html"), page{Title: "Unending", Main: m, Kind: "main", Root: ""}); err != nil {
+		if err := write(filepath.Join(out, "index.html"), page{Title: "Unending", Main: m, Kind: "main", Root: "", Hero: template.HTML(heroArt), Story: sp}); err != nil {
 			return err
 		}
 	}
 	fmt.Printf("built %d articles, ledger page and main page into %s\n", len(arts), out)
 	return nil
+}
+
+// ---------- storyboard ----------
+
+type storyLink struct {
+	ID       int64
+	Headline string
+	Year     string
+	Note     string
+}
+
+type scene struct {
+	ID        int64
+	Year      string
+	Era       string
+	Headline  string
+	Body      string
+	Ours      string
+	Art       template.HTML
+	Carrier   string
+	Hops      int
+	Inherited bool
+	Article   string
+	Causes    []storyLink
+	Effects   []storyLink
+	Side      string
+	NewEra    bool
+}
+
+type storyPage struct {
+	Title  string
+	Scenes []scene
+	Eras   []string
+}
+
+func buildStory(ctx context.Context, s *ledger.Store, exists map[string]bool) (*storyPage, error) {
+	var sf struct {
+		Title  string `yaml:"title"`
+		Scenes map[int64]struct {
+			Scene     string `yaml:"scene"`
+			Era       string `yaml:"era"`
+			Headline  string `yaml:"headline"`
+			Body      string `yaml:"body"`
+			Ours      string `yaml:"ours"`
+			Inherited bool   `yaml:"inherited"`
+		} `yaml:"scenes"`
+	}
+	raw, err := os.ReadFile("canon/story.yaml")
+	if err != nil {
+		return nil, err
+	}
+	if err := yaml.Unmarshal(raw, &sf); err != nil {
+		return nil, err
+	}
+	sp := &storyPage{Title: sf.Title}
+	byID := map[int64]*scene{}
+	var facts []ledger.Fact
+	for id := range sf.Scenes {
+		f, err := s.GetFact(ctx, id)
+		if err != nil {
+			return nil, fmt.Errorf("story scene %d: %w", id, err)
+		}
+		facts = append(facts, f)
+	}
+	sort.Slice(facts, func(i, j int) bool {
+		yi, yj := *facts[i].DateFrom, *facts[j].DateFrom
+		if yi != yj {
+			return yi < yj
+		}
+		return facts[i].ID < facts[j].ID
+	})
+	for _, f := range facts {
+		d := sf.Scenes[f.ID]
+		w, _ := s.Why(ctx, f.ID)
+		sc := scene{ID: f.ID, Year: yearOf(f), Era: d.Era, Headline: d.Headline, Body: d.Body, Ours: d.Ours,
+			Art: template.HTML(`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` + scenes[d.Scene] + `</svg>`),
+			Carrier: f.Carrier, Hops: w.Hops, Inherited: d.Inherited}
+		if exists[f.Subject] {
+			sc.Article = f.Subject
+		}
+		sp.Scenes = append(sp.Scenes, sc)
+	}
+	for i := range sp.Scenes {
+		byID[sp.Scenes[i].ID] = &sp.Scenes[i]
+		if i%2 == 0 {
+			sp.Scenes[i].Side = "l"
+		} else {
+			sp.Scenes[i].Side = "r"
+		}
+		if i == 0 || sp.Scenes[i].Era != sp.Scenes[i-1].Era {
+			sp.Scenes[i].NewEra = true
+			sp.Eras = append(sp.Eras, sp.Scenes[i].Era)
+		}
+	}
+	for i := range sp.Scenes {
+		sc := &sp.Scenes[i]
+		cs, err := s.Causes(ctx, sc.ID)
+		if err != nil {
+			return nil, err
+		}
+		for _, c := range cs {
+			if cause, ok := byID[c.ID]; ok {
+				sc.Causes = append(sc.Causes, storyLink{ID: c.ID, Headline: cause.Headline, Year: cause.Year, Note: c.Note})
+				cause.Effects = append(cause.Effects, storyLink{ID: sc.ID, Headline: sc.Headline, Year: sc.Year})
+			}
+		}
+	}
+	return sp, nil
 }
