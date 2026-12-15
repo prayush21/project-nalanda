@@ -1,0 +1,88 @@
+# Canon zero: the divergence, the laws and the arcs. Showrunner only.
+# Every agent prompt is paired with this file and canon/style.md.
+
+project: Unending
+divergence:
+  fact_id: 1
+  year: 1199
+  name: Nalanda Compact
+  summary: >
+    In 1199 CE the mahavihara network of Magadha (Nalanda, Vikramashila and
+    Odantapuri) is saved by the Nalanda Compact. Tibetan monastic lineages,
+    Bay of Bengal merchant guilds and local landholders pool a permanent
+    endowment in exchange for teaching rights. The Ghurid campaigns in Bihar
+    still happen and still damage buildings. The institution survives,
+    relocates its library in time, and rebuilds.
+  never: >
+    We never stage a villain and never adjudicate who ended Nalanda in our
+    world.
+
+laws:
+  - id: 1
+    name: Time-local causality
+    rule: A fact dated year Y can only be caused by ledger facts dated before Y.
+    enforced_by: ledger (every changed, new or erased fact needs a dated cause no later than its own year, and a path to fact 1)
+  - id: 2
+    name: Inertia
+    rule: Geography, climate, astronomy and all history before 1199 are identical to our world.
+    enforced_by: ledger (no changed, new or erased fact dated before 1199)
+  - id: 3
+    name: Period-speed ripples
+    rule: Before 1500, any effect outside South, Central and East Asia needs a named carrier (a person, a text, a trade route or an embassy).
+    enforced_by: ledger (carrier required before 1500 unless the subject's region is south_asia, central_asia or east_asia)
+  - id: 4
+    name: Conservation of big forces
+    rule: The Mongols still come, the Black Death still spreads, European printing and colonial expansion still happen. Their shape may bend; their existence may not.
+    enforced_by: Skeptic (overreaction)
+  - id: 5
+    name: No miracles
+    rule: A technology or idea may arrive earlier only through a chain of at least three ledger facts, each with its own carrier.
+    enforced_by: Skeptic (overreaction), using `ledger why`
+  - id: 6
+    name: Butterfly dial = persistent
+    rule: >
+      People born after 1199 exist by default unless their family's region was
+      directly reshaped (core Magadha, Bengal and Tibet after 1250). Every
+      erasure or replacement is logged in the ledger with a reason.
+    enforced_by: Continuity Cops
+  - id: 7
+    name: Living people are out of scope
+    rule: Nobody alive in 2026 is given new actions, views, roles or scandals.
+    enforced_by: ledger (subjects flagged living reject changed, new and erased facts)
+
+arcs:
+  - id: long-library
+    name: The Long Library
+    through_line: Sanskrit originals of Buddhist texts survive, which in our world exist mainly in Tibetan and Chinese translation.
+    carriers: [Copyist schools, Compact-funded scriptoria]
+    payoff_2026: A "surviving originals" catalog
+  - id: logic-to-machines
+    name: Logic to Machines
+    through_line: Buddhist epistemology (Dignaga, Dharmakirti) meets the later Navya-Nyaya school in one living institution.
+    carriers: [Debate halls, exchange scholars]
+    payoff_2026: An earlier formal-logic tradition, cited in computing history
+  - id: teaching-hospital
+    name: The Teaching Hospital
+    through_line: Ayurveda and Tibetan Sowa Rigpa taught side by side.
+    carriers: [Pilgrim physicians]
+    payoff_2026: The world's oldest continuous medical school
+  - id: two-way-road
+    name: Two-Way Road
+    through_line: Scholars flow out of India to Tibet, China and Southeast Asia, and back in.
+    carriers: [Monks, merchants, envoys]
+    payoff_2026: A pan-Asian scholarly network still running
+  - id: colonial-encounter
+    name: The Colonial Encounter
+    through_line: A 600-year-old university meets the East India Company.
+    carriers: [Company surveyors, the 1835 education debates]
+    payoff_2026: A reframed story of "Indian knowledge" under British rule
+
+regions: [south_asia, central_asia, east_asia, southeast_asia, west_asia, europe, africa, americas, oceania]
+waves:
+  0: {era: "before 1199", target: 30}
+  1: {era: "1199-1400", target: 70}
+  2: {era: "1400-1600", target: 70}
+  3: {era: "1600-1800", target: 60}
+  4: {era: "1800-1947", target: 80}
+  5: {era: "1947-2026", target: 60}
+  6: {era: "newborn", target: 30}
