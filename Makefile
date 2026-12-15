@@ -13,3 +13,8 @@ serve: build
 
 board: build
 	./bin/queuectl board
+
+.PHONY: site
+site:
+	go run ./cmd/site seed
+	go run ./cmd/site build

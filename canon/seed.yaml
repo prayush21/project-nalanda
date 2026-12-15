@@ -1,0 +1,37 @@
+# Starter canon: the first ripples out of 1199, written to the ledger's rules.
+# `ledger` ids are assigned in insert order on a fresh ledger; the loader
+# checks that each declared id matches, so articles can cite {{f:id}}.
+subjects:
+  - {slug: nalanda-compact, title: Nalanda Compact, region: south_asia, lane: lane-bengal}
+  - {slug: nalanda, title: Nalanda, region: south_asia, lane: lane-bengal}
+  - {slug: vikramashila, title: Vikramashila, region: south_asia, lane: lane-bengal}
+  - {slug: ghurid-campaigns-in-bihar, title: Ghurid campaigns in Bihar, region: south_asia, lane: lane-sultanates}
+  - {slug: tingri-scriptorium, title: Tingri scriptorium, region: east_asia, lane: lane-tibet}
+  - {slug: atisha, title: Atisha, region: south_asia, lane: lane-tibet}
+  - {slug: physicians-road, title: Physicians' road, region: east_asia, lane: lane-tibet}
+  - {slug: nalanda-school-of-medicine, title: Nalanda school of medicine, region: south_asia, lane: lane-bengal}
+  - {slug: dharmasvamin, title: Dharmasvamin, region: east_asia, lane: lane-tibet}
+  - {slug: nalanda-university, title: Nalanda University (2010), region: south_asia, lane: lane-modern}
+  - {slug: list-of-oldest-universities-in-continuous-operation, title: List of oldest universities in continuous operation, region: south_asia, lane: lane-modern}
+  - {slug: xuanzang, title: Xuanzang, region: east_asia, lane: lane-china}
+
+facts:
+  - {id: 2, subject: nalanda-compact, predicate: funds, object: evacuation of the Magadhan libraries, year: 1199, kind: new, carrier: Bay of Bengal merchant guilds, author: lane-bengal, wave: 1, causes: [[1, "The endowment's first charge is the libraries"]]}
+  - {id: 3, subject: vikramashila, predicate: library_moved_to, object: Tingri, year: 1200, kind: changed, carrier: Kadam caravan paid from the Compact endowment, arc: long-library, author: lane-tibet, wave: 1, causes: [[2, "Compact money hires the caravan"]]}
+  - {id: 4, subject: nalanda, predicate: library_moved_to, object: Chittagong, year: 1200, kind: changed, carrier: Guild ships of the Bay of Bengal, arc: long-library, author: lane-bengal, wave: 1, causes: [[2, "Guild ships carry the books out"]]}
+  - {id: 5, subject: ghurid-campaigns-in-bihar, predicate: damaged, object: monastery buildings in Magadha, year: 1200, kind: inherited, author: lane-sultanates, wave: 1}
+  - {id: 6, subject: nalanda, predicate: rebuilt, object: teaching resumes at Nalanda, year: 1230, kind: changed, carrier: Compact endowment and Tibetan lineages, author: lane-bengal, wave: 1, causes: [[2, "The endowment pays for rebuilding"], [5, "The buildings must be rebuilt after the campaigns"]]}
+  - {id: 7, subject: tingri-scriptorium, predicate: founded, object: Tingri, year: 1203, kind: new, carrier: Copyist school from Odantapuri, arc: long-library, author: lane-tibet, wave: 1, causes: [[3, "The evacuated books need copying"]]}
+  - {id: 8, subject: atisha, predicate: lineage_named_custodian_of, object: Vikramashila's relocated library, year: 1201, kind: changed, carrier: Kadam lineage, author: lane-tibet, wave: 1, causes: [[3, "The Kadampa carried the library to Tingri"]]}
+  - {id: 9, subject: atisha, predicate: work_survives_in, object: Sanskrit original of the Bodhipathapradipa, year: 1203, kind: changed, carrier: Tingri scriptorium, arc: long-library, author: lane-tibet, wave: 1, causes: [[7, "The scriptorium copies and keeps the manuscript"]]}
+  - {id: 10, subject: physicians-road, predicate: opened, object: Tingri to Lhasa teaching route, year: 1255, kind: new, carrier: Sakya embassy to the Compact, arc: teaching-hospital, author: lane-tibet, wave: 1, causes: [[7, "Scriptorium medical texts travel east with physicians"]]}
+  - {id: 11, subject: atisha, predicate: tomb_becomes, object: Compact pilgrimage station at Nyethang, year: 1260, kind: changed, carrier: Pilgrim physicians, author: lane-tibet, wave: 1, causes: [[10, "Nyethang lies on the physicians' road"]]}
+  - {id: 12, subject: nalanda-school-of-medicine, predicate: founded, object: Ayurveda and Sowa Rigpa taught together, year: 1263, kind: new, carrier: Pilgrim physicians, arc: teaching-hospital, author: lane-bengal, wave: 1, causes: [[10, "Tibetan physicians arrive by the new road"], [6, "Rebuilt Nalanda has room to host them"]]}
+  - {id: 13, subject: dharmasvamin, predicate: finds_at_nalanda, object: a rebuilt mahavihara teaching several hundred students, year: 1235, kind: changed, carrier: Dharmasvamin, author: lane-tibet, wave: 1, causes: [[6, "Nalanda has been rebuilt by 1230"]]}
+  - {id: 14, subject: nalanda, predicate: chartered_as, object: a university under Indian law, year: 1951, kind: changed, carrier: The 1949 university education commission, arc: colonial-encounter, author: lane-modern, wave: 5, causes: [[6, "Nalanda has taught without a break since 1230"]]}
+  - {id: 15, subject: nalanda-university, predicate: never_founded, object: no refounding is needed, year: 2010, kind: erased, carrier: Nalanda's continuous charter, author: lane-modern, wave: 5, causes: [[14, "A chartered Nalanda already exists"]]}
+  - {id: 16, subject: list-of-oldest-universities-in-continuous-operation, predicate: first_entry, object: Nalanda, year: 2026, kind: changed, carrier: Nalanda's continuous charter, author: lane-modern, wave: 5, causes: [[14, "Nalanda counts as a university in continuous operation"]]}
+  - {id: 17, subject: vikramashila, predicate: debate_hall_rebuilt, object: east debate hall of Vikramashila, year: 1240, kind: changed, carrier: Compact endowment, arc: logic-to-machines, author: lane-bengal, wave: 1, causes: [[6, "The rebuilding spreads from Nalanda to Vikramashila"]]}
+
+disputes:
+  - {fact_a: 8, reason: snap_back, raised_by: skeptic, detail: "Kadam gets a library in 1201 yet Gelug history is unchanged", resolution: "Atisha canonized as written; Gelug ripple queued for wave 2"}

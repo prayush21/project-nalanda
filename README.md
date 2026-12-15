@@ -93,9 +93,25 @@ Laws 4, 5 and 6 need judgment and stay with the Skeptic and Continuity Cops.
 - `modernc.org/sqlite` (pure Go, no cgo) needs Go 1.26; `go` fetches the
   toolchain automatically.
 
+## The reader
+
+```sh
+make site        # fresh ledger from canon/seed.yaml, then render articles/ and talk/ into web/dist
+open web/dist/index.html
+```
+
+`cmd/site` renders each article from its markdown and the ledger: sentences
+ending in `{{f:id}}` become highlighted diffs, clicking one shows its `Why?`
+chain back to canon zero and our world's version, the ripple badge is the
+shortest chain, erased topics get a "no such article" page, and `ledger.html`
+lists every fact and dispute. The starter canon (16 facts, 8 articles, a Main
+Page and a Talk page) went through the same law checks the agents will face.
+
+![Article with Why? chain](docs/screens/wiki-atisha.png)
+![Main Page](docs/screens/index.png)
+
 ## Not built yet
 
-Graph Miner (Wikidata and page links into `graph/subgraph.jsonl`),
-`canon/style.md`, the agent runner and prompts, the article renderer that
-turns `{{f:id}}` markers into the diff and `Why?` chain, and the Next.js
-reader. The reader's look is prototyped separately.
+The Graph Miner (Wikidata and page links into `graph/subgraph.jsonl`) and the
+agent runner that drives the 20 prompts through the queue. The reader is a
+static Go-rendered site rather than Next.js, so it builds with no Node toolchain.
