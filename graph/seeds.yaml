@@ -1,0 +1,11 @@
+# Hand-picked seed articles per wave (about 100). The Graph Miner expands each
+# wave to its target size by following real links, keeping pages whose
+# Wikidata dates (P585, P580, P582, P571, P569, P570) fall in the wave's era.
+# Drop living people and record them in graph/living.txt.
+0: [Nalanda, Vikramashila, Odantapuri, Somapura Mahavihara, Jagaddala, Pala Empire, Sena dynasty, Xuanzang, Yijing, Atisha, Dignaga, Dharmakirti, Nagarjuna, Shantarakshita, Kumaragupta I]
+1: [Ghurid campaigns in Bihar, Muhammad Bakhtiyar Khalji, Dharmasvamin, Sakya Pandita, Delhi Sultanate, Mongol invasions of India, Yuan dynasty and Tibet, Bihar Sharif, Pali Canon, Vajrayana]
+2: [Zheng He, Navya-Nyaya, Raghunatha Shiromani, Kerala school of astronomy and mathematics, Vijayanagara Empire, Bengal Sultanate, Mughal Empire, Akbar, Ibadat Khana, Portuguese India]
+3: [East India Company, Battle of Plassey, Asiatic Society, Jesuit missions in Tibet, Qing dynasty, Tibetan medicine, Taranatha]
+4: [Macaulay's Minute, University of Calcutta, Bengal Renaissance, Rabindranath Tagore, Visva-Bharati, Rebellion of 1857, Alexander Cunningham, Archaeological Survey of India, Indian independence movement, Partition of India]
+5: [Education in India, Indian Institutes of Technology, Nalanda University, Tibetan diaspora, History of computer science, List of oldest universities in continuous operation]
+6: [Nalanda Compact, Compact endowment, Surviving originals catalog, First Compact debate hall abroad]
